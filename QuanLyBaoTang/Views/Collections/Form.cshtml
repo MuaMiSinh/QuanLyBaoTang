@@ -1,0 +1,31 @@
+@model Collection
+@{
+    var isNew = Model.CollectionId == 0;
+    var action = isNew ? "Create" : "Edit";
+    ViewData["Title"] = isNew ? "Thêm bộ sưu tập" : "Sửa bộ sưu tập";
+}
+
+<h3>@ViewData["Title"]</h3>
+<form asp-action="@action" asp-route-id="@(isNew ? (int?)null : Model.CollectionId)" method="post">
+    <p>
+        <label asp-for="Name">Tên bộ sưu tập</label><br />
+        <input asp-for="Name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </p>
+    <p>
+        <label asp-for="Period">Thời kỳ</label><br />
+        <input asp-for="Period" />
+        <span asp-validation-for="Period" class="text-danger"></span>
+    </p>
+    <p>
+        <label asp-for="Origin">Nguồn gốc</label><br />
+        <input asp-for="Origin" />
+        <span asp-validation-for="Origin" class="text-danger"></span>
+    </p>
+    <button type="submit">Lưu</button>
+    <a asp-action="Index">Quay lại</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
